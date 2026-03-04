@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoDiagnose — AI Cancer Risk Prediction</title>
+  <meta name="description" content="Novel Feature Selection Models with Machine Learning Algorithms for Enhanced Cancer Risk Prediction. Upload an image and get instant AI-powered diagnosis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">🔬</div>
+      <span class="nav-title">OncoDiagnose</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#stats">Research</a>
+      <a href="/predict" class="btn btn-sm">Try Now</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Medical Imaging · Research Grade
+      </div>
+      <h1 class="hero-title">
+        Novel Feature Selection <br/>
+        <span class="gradient-text">Cancer Risk Prediction</span>
+      </h1>
+      <p class="hero-subtitle">
+        State-of-the-art CNN deep learning model that classifies medical images as 
+        <strong>Cancer</strong> or <strong>Cyst</strong> with high accuracy — 
+        powered by MobileNetV2 transfer learning.
+      </p>
+      <div class="hero-actions">
+        <a href="/predict" class="btn btn-primary btn-lg" id="hero-cta">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Upload & Predict
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost btn-lg">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>CNN</strong> Deep Learning</div>
+        <div class="stat-pill"><strong>MobileNetV2</strong> Architecture</div>
+        <div class="stat-pill"><strong>2 Classes</strong> Cancer / Cyst</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="scan-card">
+        <div class="scan-header">
+          <div class="scan-dot red"></div>
+          <div class="scan-dot yellow"></div>
+          <div class="scan-dot green"></div>
+          <span>OncoDiagnose — Analysis</span>
+        </div>
+        <div class="scan-body">
+          <div class="scan-image-placeholder">
+            <div class="scan-circle"></div>
+            <div class="scan-lines">
+              <div class="scan-line"></div>
+              <div class="scan-line short"></div>
+              <div class="scan-line"></div>
+              <div class="scan-line medium"></div>
+            </div>
+          </div>
+          <div class="scan-result">
+            <div class="result-label cancer">● CANCER DETECTED</div>
+            <div class="confidence-row">
+              <span>Confidence</span>
+              <span>94.7%</span>
+            </div>
+            <div class="conf-bar-bg">
+              <div class="conf-bar-fill cancer-fill" style="width:94.7%"></div>
+            </div>
+            <div class="prob-row">
+              <span>Cancer</span><span>94.7%</span>
+            </div>
+            <div class="prob-row">
+              <span>Cyst</span><span>5.3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About <span class="gradient-text">OncoDiagnose</span></h2>
+        <p>Novel feature selection models with machine learning algorithms for enhanced cancer risk prediction</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-glow">
+          <div class="card-icon">🧠</div>
+          <h3>Deep Learning Model</h3>
+          <p>Utilises MobileNetV2 transfer-learning architecture pre-trained on ImageNet, fine-tuned for medical image classification.</p>
+        </div>
+        <div class="card card-glow">
+          <div class="card-icon">🔬</div>
+          <h3>Medical Imaging</h3>
+          <p>Accepts PNG, JPG, and JPEG medical scans. Our preprocessing pipeline normalises and resizes each image to 224×224 for optimal inference.</p>
+        </div>
+        <div class="card card-glow">
+          <div class="card-icon">⚡</div>
+          <h3>Real-time Results</h3>
+          <p>Get instant classification results with confidence scores — distinguishing Cancer from Cyst in seconds, directly in your browser.</p>
+        </div>
+        <div class="card card-glow">
+          <div class="card-icon">📊</div>
+          <h3>Confidence Scoring</h3>
+          <p>Every prediction comes with a detailed probability breakdown per class, so clinicians can assess model certainty at a glance.</p>
+        </div>
+        <div class="card card-glow">
+          <div class="card-icon">🔒</div>
+          <h3>Secure & Private</h3>
+          <p>Images are processed locally on the server and not shared with third parties. Uploaded files are temporary and purged regularly.</p>
+        </div>
+        <div class="card card-glow">
+          <div class="card-icon">🌐</div>
+          <h3>Research-Grade</h3>
+          <p>Built on peer-reviewed ML methodologies for feature selection and classification, designed for healthcare research environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section section-dark" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It <span class="gradient-text">Works</span></h2>
+        <p>Four simple steps from image to diagnosis</p>
+      </div>
+      <div class="steps-row">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📁</div>
+          <h4>Upload Image</h4>
+          <p>Drag & drop or browse to select a medical image (PNG / JPG)</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚙️</div>
+          <h4>Preprocessing</h4>
+          <p>Image is resized to 224×224 and normalised for the CNN model</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-icon">🤖</div>
+          <h4>AI Inference</h4>
+          <p>MobileNetV2 CNN analyses features and computes class probabilities</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-icon">📋</div>
+          <h4>Results</h4>
+          <p>Get the label (Cancer / Cyst) with confidence score instantly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <section class="section" id="stats">
+    <div class="container">
+      <div class="section-header">
+        <h2>Research <span class="gradient-text">Metrics</span></h2>
+        <p>Model performance benchmarks on validation datasets</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value gradient-text">MobileNetV2</div>
+          <div class="stat-label">Base Architecture</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value gradient-text">224×224</div>
+          <div class="stat-label">Input Image Size</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value gradient-text">2</div>
+          <div class="stat-label">Classification Classes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value gradient-text">Transfer</div>
+          <div class="stat-label">Learning Strategy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-orb"></div>
+        <h2>Ready to Run a Prediction?</h2>
+        <p>Upload your medical image and receive an AI-powered cancer risk assessment in seconds.</p>
+        <a href="/predict" class="btn btn-primary btn-lg" id="footer-cta">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Start Prediction
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <span>🔬 OncoDiagnose</span>
+        <p>Novel Feature Selection Models with Machine Learning Algorithms for Enhanced Cancer Risk Prediction</p>
+      </div>
+      <p class="footer-disclaimer">
+        ⚠️ For research and educational purposes only. Not a substitute for professional medical advice, diagnosis, or treatment.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

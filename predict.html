@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Predict — OncoDiagnose</title>
+    <meta name="description" content="Upload a medical image to get an AI-powered Cancer or Cyst classification." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <a href="/" style="text-decoration:none; display:flex; align-items:center; gap:10px;">
+                <div class="nav-logo">🔬</div>
+                <span class="nav-title">OncoDiagnose</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#about">About</a>
+            <a href="/#how-it-works">How It Works</a>
+        </div>
+    </nav>
+
+    <!-- ── PREDICT PAGE ── -->
+    <main class="predict-main">
+        <div class="predict-bg">
+            <div class="hero-orb orb-1" style="width:400px;height:400px;top:-100px;left:-100px;"></div>
+            <div class="hero-orb orb-3" style="width:300px;height:300px;bottom:-50px;right:-50px;"></div>
+        </div>
+
+        <div class="predict-container">
+            <!-- Header -->
+            <div class="predict-header">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    AI-Powered Image Classification
+                </div>
+                <h1>Cancer <span class="gradient-text">vs</span> Cyst Prediction</h1>
+                <p>Upload a medical image (CT scan, MRI, histology, etc.) and our CNN model will classify it instantly.
+                </p>
+            </div>
+
+            <!-- Upload & Results two-column layout -->
+            <div class="predict-grid">
+
+                <!-- LEFT: Upload Card -->
+                <div class="upload-card glass-card">
+                    <h2>Upload Image</h2>
+                    <div class="dropzone" id="dropzone">
+                        <div class="drop-icon">
+                            <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <p class="drop-title">Drag & drop your image here</p>
+                        <p class="drop-sub">or click to browse</p>
+                        <p class="drop-types">PNG · JPG · JPEG · BMP · WEBP</p>
+                        <input type="file" id="file-input" accept="image/*" style="display:none" />
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="preview-section" id="preview-section" style="display:none">
+                        <div class="preview-header">
+                            <span>Selected Image</span>
+                            <button class="btn-clear" id="clear-btn" title="Clear">✕ Clear</button>
+                        </div>
+                        <div class="preview-wrap">
+                            <img id="preview-img" src="" alt="Preview" />
+                        </div>
+                        <div class="preview-info" id="preview-info"></div>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" id="predict-btn" disabled>
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <span id="predict-btn-text">Run Prediction</span>
+                    </button>
+                </div>
+
+                <!-- RIGHT: Results Card -->
+                <div class="results-card glass-card" id="results-card">
+                    <!-- Idle state -->
+                    <div class="results-idle" id="results-idle">
+                        <div class="idle-icon">
+                            <svg width="64" height="64" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <p>Results will appear here after prediction</p>
+                    </div>
+
+                    <!-- Loading state -->
+                    <div class="results-loading" id="results-loading" style="display:none">
+                        <div class="spinner"></div>
+                        <p>Analysing image with CNN model...</p>
+                        <p class="loading-sub">Running MobileNetV2 inference</p>
+                    </div>
+
+                    <!-- Result state -->
+                    <div class="results-content" id="results-content" style="display:none">
+                        <div class="result-top">
+                            <div class="result-badge" id="result-badge">CANCER</div>
+                            <div class="result-confidence" id="result-confidence">94.7%</div>
+                            <div class="result-label-desc" id="result-label-desc">Confidence Score</div>
+                        </div>
+
+                        <div class="conf-section">
+                            <div class="conf-label-row">
+                                <span>Confidence</span>
+                                <span id="conf-pct">94.7%</span>
+                            </div>
+                            <div class="conf-bar-bg">
+                                <div class="conf-bar-fill" id="conf-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="prob-breakdown">
+                            <h4>Class Probabilities</h4>
+                            <div class="prob-item">
+                                <div class="prob-row-label">
+                                    <div class="prob-dot cancer-dot"></div>
+                                    <span>Cancer</span>
+                                    <span id="cancer-pct" class="prob-pct">—</span>
+                                </div>
+                                <div class="conf-bar-bg">
+                                    <div class="conf-bar-fill cancer-fill" id="cancer-bar"></div>
+                                </div>
+                            </div>
+                            <div class="prob-item">
+                                <div class="prob-row-label">
+                                    <div class="prob-dot cyst-dot"></div>
+                                    <span>Cyst</span>
+                                    <span id="cyst-pct" class="prob-pct">—</span>
+                                </div>
+                                <div class="conf-bar-bg">
+                                    <div class="conf-bar-fill cyst-fill" id="cyst-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-img-wrap" id="result-img-wrap" style="display:none">
+                            <img id="result-img" src="" alt="Analysed Image" />
+                        </div>
+
+                        <div class="disclaimer-box">
+                            ⚠️ For research purposes only. Not a substitute for professional medical advice.
+                        </div>
+
+                        <button class="btn btn-ghost btn-full" id="reset-btn">
+                            ↺ Predict Another Image
+                        </button>
+                    </div>
+
+                    <!-- Error state -->
+                    <div class="results-error" id="results-error" style="display:none">
+                        <div class="error-icon">⚠️</div>
+                        <p id="error-msg">Something went wrong. Please try again.</p>
+                        <button class="btn btn-ghost btn-sm" id="error-reset-btn">Try Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips-row">
+                <div class="tip-item">
+                    <span class="tip-icon">💡</span>
+                    <span>Use clear, high-resolution medical images for best accuracy</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">📐</span>
+                    <span>Images are automatically resized to 224×224 for inference</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">🔒</span>
+                    <span>Images are processed locally and not stored permanently</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/predict.js"></script>
+</body>
+
+</html>
